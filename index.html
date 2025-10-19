@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bollywood 2023 - Box Office & Reviews</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0f0f1a;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+            color: #e50914;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            background: linear-gradient(90deg, #e50914, #ff7b00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            color: #e50914;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1616530940355-351fabd9526b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ddd;
+        }
+        
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: #1a1a2e;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: #e50914;
+            transform: translateY(-2px);
+        }
+        
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .movie-card {
+            background: #1a1a2e;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .movie-poster {
+            height: 350px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .movie-info {
+            padding: 20px;
+        }
+        
+        .movie-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .movie-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #2d2d42;
+            padding-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: #aaa;
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            color: #fff;
+            font-weight: 600;
+        }
+        
+        .verdict {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .verdict.hit {
+            background: rgba(0, 255, 0, 0.2);
+            color: #4caf50;
+        }
+        
+        .verdict.super-hit {
+            background: rgba(0, 150, 255, 0.2);
+            color: #2196f3;
+        }
+        
+        .verdict.average {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+        
+        .verdict.flop {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+        }
+        
+        footer {
+            background: #0c0c14;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .social-icons a {
+            color: #ddd;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: #e50914;
+        }
+        
+        .copyright {
+            color: #777;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .movies-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-container {
+                gap: 10px;
+            }
+            
+            .filter-btn {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-film"></i>
+                    <h1>Bollywood Box Office</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Home</a></li>
+                        <li><a href="#">Movies</a></li>
+                        <li><a href="#">Box Office</a></li>
+                        <li><a href="#">Reviews</a></li>
+                        <li><a href="#">About</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h2>Bollywood Movies 2023</h2>
+            <p>Explore the latest Bollywood releases with detailed box office collections, budgets, release dates, and critical verdicts.</p>
+        </div>
+    </section>
+    
+    <section class="container">
+        <div class="filter-container">
+            <button class="filter-btn active">All Movies</button>
+            <button class="filter-btn">Super Hits</button>
+            <button class="filter-btn">Blockbusters</button>
+            <button class="filter-btn">Recent Releases</button>
+        </div>
+        
+        <div class="movies-grid">
+            <!-- Movie 1 -->
+            <div class="movie-card">
+                <img src="https://images.unsplash.com/photo-1489599809505-fc6a1adf0e3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jawan" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Jawan</h3>
+                    <div class="movie-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Release Date</span>
+                            <span class="detail-value">Sep 7, 2023</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Budget</span>
+                            <span class="detail-value">₹300 Cr</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Box Office</span>
+                            <span class="detail-value">₹1,148 Cr</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Verdict</span>
+                            <span class="verdict super-hit">Super Hit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Movie 2 -->
+            <div class="movie-card">
+                <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pathaan" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Pathaan</h3>
+                    <div class="movie-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Release Date</span>
+                            <span class="detail-value">Jan 25, 2023</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Budget</span>
+                            <span class="detail-value">₹250 Cr</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Box Office</span>
+                            <span class="detail-value">₹1,050 Cr</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Verdict</span>
+                            <span class="verdict super-hit">Blockbuster</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Movie 3 -->
+            <div class="movie-card">
+                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Animal" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Animal</h3>
+                    <div class="movie-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Release Date</span>
+                            <span class="detail-value">Dec 1, 2023</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Budget</span>
+                            <span class="detail-value">₹100 Cr</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Box Office</span>
+                            <span class="detail-value">₹900 Cr</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Verdict</span>
+                            <span class="verdict hit">Hit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Movie 4 -->
+            <div class="movie-card">
+                <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Gadar 2" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Gadar 2</h3>
+                    <div class="movie-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Release Date</span>
+                            <span class="detail-value">Aug 11, 2023</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Budget</span>
+                            <span class="detail-value">₹75 Cr</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Box Office</span>
+                            <span class="detail-value">₹690 Cr</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Verdict</span>
+                            <span class="verdict super-hit">Blockbuster</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Movie 5 -->
+            <div class="movie-card">
+                <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Rocky Aur Rani Kii Prem Kahaani" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Rocky Aur Rani Kii Prem Kahaani</h3>
+                    <div class="movie-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Release Date</span>
+                            <span class="detail-value">Jul 28, 2023</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Budget</span>
+                            <span class="detail-value">₹160 Cr</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Box Office</span>
+                            <span class="detail-value">₹355 Cr</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Verdict</span>
+                            <span class="verdict hit">Hit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Movie 6 -->
+            <div class="movie-card">
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="OMG 2" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">OMG 2</h3>
+                    <div class="movie-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Release Date</span>
+                            <span class="detail-value">Aug 11, 2023</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Budget</span>
+                            <span class="detail-value">₹50 Cr</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Box Office</span>
+                            <span class="detail-value">₹220 Cr</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Verdict</span>
+                            <span class="verdict hit">Hit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Movie 7 -->
+            <div class="movie-card">
+                <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="The Kerala Story" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">The Kerala Story</h3>
+                    <div class="movie-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Release Date</span>
+                            <span class="detail-value">May 5, 2023</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Budget</span>
+                            <span class="detail-value">₹20 Cr</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Box Office</span>
+                            <span class="detail-value">₹303 Cr</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Verdict</span>
+                            <span class="verdict super-hit">Super Hit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Movie 8 -->
+            <div class="movie-card">
+                <img src="https://images.unsplash.com/photo-1489599809505-fc6a1adf0e3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Dream Girl 2" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Dream Girl 2</h3>
+                    <div class="movie-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Release Date</span>
+                            <span class="detail-value">Aug 25, 2023</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Budget</span>
+                            <span class="detail-value">₹45 Cr</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Box Office</span>
+                            <span class="detail-value">₹140 Cr</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Verdict</span>
+                            <span class="verdict average">Average</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fas fa-film"></i>
+                    <h1>Bollywood Box Office</h1>
+                </div>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p class="copyright">© 2023 Bollywood Box Office. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Filter buttons functionality
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // In a real application, this would filter the movies
+                // For this demo, we'll just show an alert
+                alert(`Filtering by: ${this.textContent}`);
+            });
+        });
+        
+        // Movie card hover effect enhancement
+        document.querySelectorAll('.movie-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
